@@ -17,7 +17,7 @@
 <body>
 <main>
 <h1>Privacy Policy — Music ID: Song Identifier</h1>
-<p class="muted">Android app <code>app.songidentifier.musicfinder</code> · Publisher: Zoopet · Effective 13 October 2026</p>
+<p class="muted">Android app <code>app.songidentifier.musicfinder</code> · Publisher: Zoopet · Effective EFFECTIVE-DATE-TBD (owner sets)</p>
 
 <p>Music ID names the song playing near you. We built it so that it works without an account and keeps your song
 history on your phone. This policy explains exactly what data the app handles and why.</p>
@@ -25,31 +25,43 @@ history on your phone. This policy explains exactly what data the app handles an
 <h2>1. Microphone and song recognition</h2>
 <ul>
   <li>The app uses the microphone only after you tap the listen button (or the widget, Quick Settings tile or shortcut),
+      or automatically when the app opens if you turn on <em>Start listening when the app opens</em> in Settings (off by default),
       for up to 15 seconds, while the app is open on screen. It never listens in the background.</li>
   <li>The sound is turned into an audio <strong>signature</strong> on your phone. Only that signature is sent to
       Apple's ShazamKit service to find the song; the recording itself is not sent. Apple describes signatures as a
       one-way representation from which the original audio cannot be recreated.</li>
-  <li>If you are offline, a short clip (about 10 seconds) is saved in the app's private storage so it can be matched
-      when you reconnect. It is deleted as soon as it is matched, or after 14 days. It is never backed up or shared.</li>
+  <li>If you are offline, or the connection drops while listening, a short clip (up to 15 seconds) is saved in the
+      app's private storage so it can be matched when you reconnect. Saved clips may be matched in the background when
+      you are back online; this uses only the saved clip, never the microphone. A clip is deleted as soon as it is
+      matched or no match is found. A clip that cannot be matched is deleted after 6 failed attempts, or after 14 days (the next time your phone is online). Uninstalling the app deletes all clips at once. Its list entry is removed at the same time. It is never backed up or shared.</li>
 </ul>
 
 <h2>2. Your song history</h2>
 <p>Identified songs, favourites and settings are stored only on your device. You can export them as a CSV file or
-delete them at any time in the app. If you use Android's own backup, your history and settings may be included in your
-personal Google backup; offline clips are excluded.</p>
+delete them at any time in the app. The app also keeps a cache of the lyrics it has downloaded on your device; clearing your
+history does not remove it, and it is deleted when you uninstall the app. If you use Android's own backup or device
+transfer, your history, cached lyrics, pending offline clips and settings may be included in your personal Google backup
+or copied to your new device. For pending offline clips only the list entry (file name, capture time, sample rate and retry count) is
+included; the audio of offline clips is excluded.</p>
 
 <h2>3. Data sent to third-party services</h2>
 <table>
   <tr><th>Service</th><th>What is sent</th><th>Why</th></tr>
   <tr><td>Apple ShazamKit</td><td>Audio signature, device locale, IP address</td><td>Song recognition</td></tr>
   <tr><td>Our token service (Cloudflare Workers)</td><td>IP address, app identifier</td><td>Issues the short-lived access token ShazamKit requires; no data is stored</td></tr>
-  <tr><td>Deezer API; Apple iTunes Search / Apple Music charts</td><td>Song title/artist or search text, country code, IP address</td><td>Charts, search, artist/album pages and 30-second previews</td></tr>
+  <tr><td>Deezer API; Apple iTunes Search / Apple Music charts</td><td>Song title/artist or search text, country code (Apple only; taken from your SIM or mobile network country, otherwise your device region setting), IP address</td><td>Charts, search, artist/album pages and 30-second previews</td></tr>
+  <tr><td>Deezer and Apple content servers</td><td>IP address (song artwork and 30-second previews are loaded directly from these servers)</td><td>Showing cover art and playing previews</td></tr>
   <tr><td>LRCLIB (lrclib.net)</td><td>Song title, artist, album, duration, IP address</td><td>Lyrics</td></tr>
-  <tr><td>Google AdMob, with Unity Ads through mediation</td><td>Advertising ID, device and app information, approximate location derived from IP, ad interactions</td><td>Showing ads, ad measurement and fraud prevention</td></tr>
-  <tr><td>Google Play Billing / Samsung In-App Purchase</td><td>Purchase details handled by the store</td><td>The optional one-time "Remove ads" purchase</td></tr>
+  <tr><td>Google AdMob, with Unity Ads through mediation</td><td>Advertising ID and other device identifiers; user IDs assigned by the ad SDKs; approximate location derived from IP; ad interactions and other in-app actions (such as app usage times); purchase history (collected by the Unity Ads SDK); Diagnostics and crash logs; device and app information</td><td>Advertising, Analytics, App functionality and Fraud prevention / security</td></tr>
+  <tr><td>Google Play Billing / Samsung In-App Purchase</td><td>Purchase details handled by the store. For Samsung In-App Purchase (Galaxy Store version only) the app also sends a random, hashed (obfuscated) identifier created for your installation of the app</td><td>The optional one-time "Remove ads" purchase</td></tr>
+  <tr><td>Google Play In-App Review (Google Play version only)</td><td>Nothing is sent by the app; the rating prompt is shown and handled by Google Play</td><td>Lets you rate the app without leaving it</td></tr>
   <tr><td>Static settings file (GitHub Pages)</td><td>IP address</td><td>Feature switches; no identifiers are sent</td></tr>
 </table>
-<p>The app contains no analytics SDK, no push-notification SDK and no account system. We do not sell personal data.</p>
+<p>The app contains no analytics SDK of its own (only the ad SDKs listed above use data for Analytics), no push-notification
+SDK and no account system. We do not sell personal data.</p>
+<p>For a song, the app also offers links that open Spotify, YouTube Music, YouTube, Apple Music, Deezer, Amazon Music, SoundCloud
+or a Google web search for the song title and artist. These open only when you tap them, and that service's own
+privacy policy then applies.</p>
 
 <h2>4. Advertising and your choices</h2>
 <p>Where required (for example in the EEA, the UK, Switzerland and some US states) the app asks for your consent with
@@ -59,9 +71,10 @@ Buying "Remove ads" stops all ad requests.</p>
 
 <h2>5. Permissions</h2>
 <ul>
-  <li><strong>Microphone</strong> — song recognition, only when you start it.</li>
+  <li><strong>Microphone</strong> — song recognition, only when you start it (or when the app opens, if you turned that setting on).</li>
   <li><strong>Notifications</strong> (optional) — to tell you when songs saved offline have been identified.</li>
   <li><strong>Internet / network state</strong> — matching, catalogue, lyrics and ads.</li>
+  <li><strong>Vibration</strong> — short haptic feedback.</li>
 </ul>
 
 <h2>6. Children</h2>
@@ -72,7 +85,8 @@ Buying "Remove ads" stops all ad requests.</p>
 services keep data according to their own policies:
 <a href="https://www.apple.com/legal/privacy/">Apple</a>, <a href="https://www.deezer.com/legal/personal-datas">Deezer</a>,
 <a href="https://policies.google.com/privacy">Google</a>, <a href="https://unity.com/legal/privacy-policy">Unity</a>,
-<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>, <a href="https://lrclib.net/">LRCLIB</a>,
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>.</p>
 
 <h2>8. Lyrics</h2>
 <p>Lyrics come from the LRCLIB community. If you hold rights to lyrics shown in the app and want them removed, write to
